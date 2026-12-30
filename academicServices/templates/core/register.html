@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Account | {{ site_name }}{% endblock %}
+
+{% block content %}
+  <section class="page-hero">
+    <div class="container">
+      <ol class="breadcrumb" aria-label="Breadcrumb">
+        <li><a href="{% url 'core:home' %}">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Register</li>
+      </ol>
+      <h1 class="page-hero-title">Create a Student Account</h1>
+      <p class="section-lead">Register once to submit assignment briefs, check quotes, and track order progress.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="placeholder-panel placeholder-panel-center">
+        <span class="status-chip">Account Placeholder</span>
+        <h2>Registration Coming in Next Milestone</h2>
+        <p>
+          This page confirms the Register navigation link and home page call-to-action
+          buttons resolve without broken URLs. Full customer registration and profile
+          management will be implemented in an upcoming phase.
+        </p>
+        <div class="placeholder-actions">
+          <a class="btn btn-primary" href="{% url 'core:login' %}">Go to Student Login</a>
+          <a class="btn btn-secondary" href="{% url 'core:home' %}">Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

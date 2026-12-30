@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Support | {{ site_name }}{% endblock %}
+
+{% block content %}
+  <section class="page-hero">
+    <div class="container">
+      <ol class="breadcrumb" aria-label="Breadcrumb">
+        <li><a href="{% url 'core:home' %}">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Contact</li>
+      </ol>
+      <h1 class="page-hero-title">Contact Support</h1>
+      <p class="section-lead">Reach our student support desk with questions about services, deadlines, or orders.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-cta-card">
+        <div>
+          <span class="status-chip">Placeholder Page</span>
+          <h2 class="section-title contact-placeholder-title">Contact Form Coming Soon</h2>
+          <p class="section-lead">
+            The interactive contact form is scheduled for an upcoming sprint. You can
+            still use our direct email and phone details right here.
+          </p>
+          <div class="placeholder-actions">
+            <a class="btn btn-primary" href="{% url 'core:home' %}">Back to Home</a>
+            <a class="btn btn-secondary" href="{% url 'core:faqs' %}">Browse FAQs</a>
+          </div>
+        </div>
+
+        <address class="contact-cta-meta">
+          <div class="contact-cta-row">
+            <span class="contact-cta-label">Email</span>
+            <a class="contact-cta-value" href="mailto:{{ site_contact.email }}">{{ site_contact.email }}</a>
+          </div>
+          <div class="contact-cta-row">
+            <span class="contact-cta-label">Phone</span>
+            <a class="contact-cta-value" href="tel:{{ site_contact.phone|cut:' '|cut:'('|cut:')'|cut:'-' }}">{{ site_contact.phone }}</a>
+          </div>
+          <div class="contact-cta-row">
+            <span class="contact-cta-label">Hours</span>
+            <span class="contact-cta-value">{{ site_contact.hours }}</span>
+          </div>
+          <div class="contact-cta-row">
+            <span class="contact-cta-label">Address</span>
+            <span class="contact-cta-value">{{ site_contact.address }}</span>
+          </div>
+        </address>
+      </div>
+    </div>
+  </section>
+{% endblock %}

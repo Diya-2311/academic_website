@@ -1,0 +1,45 @@
+{% with current_url=request.resolver_match.url_name %}
+<nav class="site-nav" aria-label="Primary">
+  <button
+    class="menu-button"
+    type="button"
+    popovertarget="site-menu"
+    popovertargetaction="toggle"
+    aria-controls="site-menu"
+  >
+    <svg class="menu-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M4 7h16M4 12h16M4 17h16"/>
+    </svg>
+    <span>Menu</span>
+  </button>
+
+  <ul id="site-menu" class="site-menu" popover="auto">
+    {% for link in nav_links %}
+      <li class="nav-item">
+        {% if link.url_name == 'home' %}
+          <a class="nav-link" href="{% url 'core:home' %}"{% if current_url == 'home' %} aria-current="page"{% endif %}>{{ link.label }}</a>
+        {% elif link.url_name == 'services' %}
+          <a class="nav-link" href="{% url 'core:services' %}"{% if current_url == 'services' %} aria-current="page"{% endif %}>{{ link.label }}</a>
+        {% elif link.url_name == 'pricing' %}
+          <a class="nav-link" href="{% url 'core:pricing' %}"{% if current_url == 'pricing' %} aria-current="page"{% endif %}>{{ link.label }}</a>
+        {% elif link.url_name == 'order' %}
+          <a class="nav-link" href="{% url 'core:order' %}"{% if current_url == 'order' %} aria-current="page"{% endif %}>{{ link.label }}</a>
+        {% elif link.url_name == 'faqs' %}
+          <a class="nav-link" href="{% url 'core:faqs' %}"{% if current_url == 'faqs' %} aria-current="page"{% endif %}>{{ link.label }}</a>
+        {% elif link.url_name == 'contact' %}
+          <a class="nav-link" href="{% url 'core:contact' %}"{% if current_url == 'contact' %} aria-current="page"{% endif %}>{{ link.label }}</a>
+        {% endif %}
+      </li>
+    {% endfor %}
+
+    <li class="nav-divider" aria-hidden="true"></li>
+
+    <li class="nav-item nav-item-auth">
+      <a class="btn btn-nav-login" href="{% url 'core:login' %}"{% if current_url == 'login' %} aria-current="page"{% endif %}>Login</a>
+    </li>
+    <li class="nav-item nav-item-auth">
+      <a class="btn btn-primary btn-nav-register" href="{% url 'core:register' %}"{% if current_url == 'register' %} aria-current="page"{% endif %}>Register</a>
+    </li>
+  </ul>
+</nav>
+{% endwith %}

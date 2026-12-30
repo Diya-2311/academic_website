@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" role="img" aria-label="Class Assignment Help">
+  <rect width="40" height="40" rx="10" fill="#0F2442"/>
+  <path d="M20 9L7.5 15.25L20 21.5L32.5 15.25L20 9Z" fill="#FFFFFF"/>
+  <path d="M12 18.6V24.9C12 26.8 15.6 29 20 29C24.4 29 28 26.8 28 24.9V18.6L20 22.6L12 18.6Z" fill="#60A5FA"/>
+  <path d="M30.5 16.5V25.5" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="30.5" cy="26.5" r="1.75" fill="#FBBF24"/>
+</svg>

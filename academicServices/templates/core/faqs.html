@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}FAQs | {{ site_name }}{% endblock %}
+
+{% block content %}
+  <section class="page-hero">
+    <div class="container">
+      <ol class="breadcrumb" aria-label="Breadcrumb">
+        <li><a href="{% url 'core:home' %}">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">FAQs</li>
+      </ol>
+      <h1 class="page-hero-title">Frequently Asked Questions</h1>
+      <p class="section-lead">Answers to common questions about ordering, pricing, revisions, and student accounts.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container faq-container">
+      <div class="faq-list">
+        {% for faq in faqs %}
+          <details class="faq-item"{% if forloop.first %} open{% endif %}>
+            <summary class="faq-summary">{{ faq.question }}</summary>
+            <div class="faq-answer">
+              <p>{{ faq.answer }}</p>
+            </div>
+          </details>
+        {% endfor %}
+      </div>
+
+      <div class="section-footer-action">
+        <a class="btn btn-primary" href="{% url 'core:contact' %}">Ask Support a Question</a>
+        <a class="btn btn-secondary" href="{% url 'core:home' %}">Back to Home</a>
+      </div>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Submit Order | {{ site_name }}{% endblock %}
+
+{% block content %}
+  <section class="page-hero">
+    <div class="container">
+      <ol class="breadcrumb" aria-label="Breadcrumb">
+        <li><a href="{% url 'core:home' %}">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Submit Order</li>
+      </ol>
+      <h1 class="page-hero-title">Submit an Assignment Order</h1>
+      <p class="section-lead">Upload instructions, select your deadline, and track your request seamlessly.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="placeholder-panel placeholder-panel-center">
+        <span class="status-chip">Placeholder Page</span>
+        <h2>Order Submission Form Coming Soon</h2>
+        <p>
+          The full assignment upload form, live cost estimate, and online payment
+          checkout will be added in an upcoming development milestone. In the meantime,
+          you can preview our pricing tiers or reach out to support directly.
+        </p>
+        <div class="placeholder-actions">
+          <a class="btn btn-primary" href="{% url 'core:register' %}">Create Free Account</a>
+          <a class="btn btn-secondary" href="{% url 'core:pricing' %}">View Pricing</a>
+          <a class="btn btn-secondary" href="{% url 'core:contact' %}">Contact Support</a>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

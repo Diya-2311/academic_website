@@ -1,0 +1,67 @@
+{% load static %}
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="site-logo site-logo-light" href="{% url 'core:home' %}">
+        <img class="site-logo-mark" src="{% static 'images/logo-mark.svg' %}" alt="" width="36" height="36">
+        <span class="site-logo-text">{{ site_name }}</span>
+      </a>
+      <p class="footer-summary">{{ site_description }}</p>
+      <div class="footer-trust">
+        <span class="footer-badge">24/7 Student Desk</span>
+        <span class="footer-badge">Clear Pricing</span>
+      </div>
+    </div>
+
+    <nav class="footer-col" aria-label="Quick links">
+      <h2 class="footer-heading">Platform</h2>
+      <ul class="footer-links">
+        <li><a href="{% url 'core:home' %}">Home</a></li>
+        <li><a href="{% url 'core:about' %}">About Us</a></li>
+        <li><a href="{% url 'core:services' %}">Services</a></li>
+        <li><a href="{% url 'core:pricing' %}">Pricing</a></li>
+        <li><a href="{% url 'core:order' %}">Submit Order</a></li>
+        <li><a href="{% url 'core:faqs' %}">FAQs</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-label="Academic services">
+      <h2 class="footer-heading">Services</h2>
+      <ul class="footer-links">
+        {% for item in footer_service_links %}
+          <li><a href="{% url 'core:services' %}">{{ item.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <div class="footer-col">
+      <h2 class="footer-heading">Student Account</h2>
+      <ul class="footer-links footer-links-compact">
+        <li><a href="{% url 'core:login' %}">Student Login</a></li>
+        <li><a href="{% url 'core:register' %}">Create Account</a></li>
+        <li><a href="{% url 'core:contact' %}">Contact Support</a></li>
+      </ul>
+
+      <h2 class="footer-heading footer-heading-spaced">Contact</h2>
+      <address class="footer-address">
+        <a href="mailto:{{ site_contact.email }}">{{ site_contact.email }}</a>
+        <a href="tel:{{ site_contact.phone|cut:' '|cut:'('|cut:')'|cut:'-' }}">{{ site_contact.phone }}</a>
+        <span>{{ site_contact.hours }}</span>
+        <span>{{ site_contact.address }}</span>
+      </address>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <p>&copy; {{ current_year }} {{ site_name }}. All rights reserved.</p>
+      <p class="footer-bottom-links">
+        <a href="{% url 'core:contact' %}">Support</a>
+        <span aria-hidden="true">·</span>
+        <a href="{% url 'core:faqs' %}">Help Center</a>
+        <span aria-hidden="true">·</span>
+        <a href="{% url 'core:order' %}">Order Request</a>
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Pricing | {{ site_name }}{% endblock %}
+
+{% block content %}
+  <section class="page-hero">
+    <div class="container">
+      <ol class="breadcrumb" aria-label="Breadcrumb">
+        <li><a href="{% url 'core:home' %}">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">Pricing</li>
+      </ol>
+      <h1 class="page-hero-title">Transparent Pricing</h1>
+      <p class="section-lead">Preview starting rates by academic level. Full interactive pricing calculator coming in the next milestone.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="placeholder-panel placeholder-panel-center">
+        <span class="status-chip">Placeholder Page</span>
+        <h2>Pricing Calculator Coming Soon</h2>
+        <p>
+          Final estimates depend on service category, academic level, word count, and
+          deadline urgency. Below is a quick preview of our standard starting tiers.
+        </p>
+        <div class="placeholder-actions">
+          <a class="btn btn-primary" href="{% url 'core:order' %}">Submit an Order</a>
+          <a class="btn btn-secondary" href="{% url 'core:home' %}">Back to Home</a>
+        </div>
+      </div>
+
+      <div class="pricing-grid pricing-grid-spaced">
+        {% for tier in pricing_tiers %}
+          <article class="service-card price-card-light">
+            <h2 class="card-title">{{ tier.level }}</h2>
+            <p class="price-tag price-tag-ink">{{ tier.price }} <span>{{ tier.unit }}</span></p>
+            <p class="card-text">{{ tier.note }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endblock %}

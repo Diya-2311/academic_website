@@ -1,0 +1,398 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ site_name }} | Academic Writing, Research &amp; Coursework Support{% endblock %}
+{% block meta_description %}Explore academic services, check transparent pricing, upload assignment requirements, and track orders easily with Class Assignment Help.{% endblock %}
+
+{% block content %}
+  <!-- 1. Main Banner (Hero) -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Trusted Academic Support</span>
+        <h1 id="hero-heading" class="hero-title">
+          Academic guidance built for <span class="hero-title-accent">clarity and calm deadlines.</span>
+        </h1>
+        <p class="hero-description">
+          Explore tailored assignment services, check upfront pricing, upload your
+          coursework requirements, and follow every request from brief to final
+          delivery—all in one student-friendly platform.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="{% url 'core:order' %}">Submit an Order</a>
+          <a class="btn btn-secondary btn-lg" href="{% url 'core:pricing' %}">Check Pricing</a>
+        </div>
+
+        <p class="hero-account-cta">
+          <span>New here?</span>
+          <a href="{% url 'core:register' %}">Create Free Account</a>
+          <span aria-hidden="true">·</span>
+          <span>Already registered?</span>
+          <a href="{% url 'core:login' %}">Student Login</a>
+        </p>
+
+        <ul class="hero-stats" aria-label="Platform highlights">
+          <li>
+            <span class="hero-stat-value">98%</span>
+            <span class="hero-stat-label">On-time delivery rate</span>
+          </li>
+          <li>
+            <span class="hero-stat-value">50+</span>
+            <span class="hero-stat-label">Academic subject areas</span>
+          </li>
+          <li>
+            <span class="hero-stat-value">24/7</span>
+            <span class="hero-stat-label">Responsive student desk</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="hero-media">
+        <div class="hero-image-frame">
+          <img
+            class="hero-image"
+            src="{% static 'images/hero-study.jpg' %}"
+            alt="University student smiling while working on a laptop and notebook at a sunlit study desk"
+            width="1280"
+            height="720"
+            fetchpriority="high"
+          >
+        </div>
+        <div class="hero-card-float">
+          <div class="hero-float-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 12l2 2 4-4"/>
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="hero-float-title">Structured &amp; Citation-Ready</p>
+            <p class="hero-float-sub">Aligned to your rubric and deadline</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Short Introduction -->
+  <section class="section" aria-labelledby="intro-heading">
+    <div class="container intro-grid">
+      <figure class="intro-media">
+        <div class="intro-image-frame">
+          <img
+            class="intro-image"
+            src="{% static 'images/student-support.jpg' %}"
+            alt="Two academic collaborators reviewing printed coursework and a tablet together in a bright library"
+            width="1024"
+            height="768"
+            loading="lazy"
+          >
+        </div>
+        <figcaption class="intro-caption">
+          Collaborative support designed to make complex coursework easier to plan, review, and finish on time.
+        </figcaption>
+      </figure>
+
+      <div class="intro-copy">
+        <span class="eyebrow eyebrow-accent">About {{ site_name }}</span>
+        <h2 id="intro-heading" class="section-title">
+          A smoother way for students to manage academic support requests.
+        </h2>
+        <p class="section-lead">
+          {{ site_name }} brings every step of educational support under one roof.
+          Whether you are reviewing an essay draft, organizing research citations, or
+          planning a technical lab report, our redesigned workflow keeps pricing clear,
+          instructions organized, and communication effortless.
+        </p>
+
+        <ul class="intro-checklist">
+          <li>
+            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span>Clear service categories with transparent turnaround estimates</span>
+          </li>
+          <li>
+            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span>Simple requirement uploads with structured rubric instructions</span>
+          </li>
+          <li>
+            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span>Dedicated student accounts for order tracking and revision requests</span>
+          </li>
+        </ul>
+
+        <div class="intro-actions">
+          <a class="btn btn-primary" href="{% url 'core:services' %}">Explore All Services</a>
+          <a class="btn btn-secondary" href="{% url 'core:about' %}">Learn More About Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Service Highlights -->
+  <section class="section section-surface" aria-labelledby="services-heading">
+    <div class="container">
+      <div class="section-header section-header-center">
+        <span class="eyebrow">Academic Services</span>
+        <h2 id="services-heading" class="section-title">Support across every stage of your coursework</h2>
+        <p class="section-lead">
+          Browse our most requested services—each built around clear guidelines,
+          subject-matter expertise, and predictable turnaround windows.
+        </p>
+      </div>
+
+      <div class="cards-grid">
+        {% for service in services %}
+          <article class="service-card">
+            <div class="service-card-top">
+              <span class="icon-badge" aria-hidden="true">
+                {% if service.icon == 'book' %}
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                  </svg>
+                {% elif service.icon == 'search' %}
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="m20 20-3.5-3.5"/>
+                  </svg>
+                {% elif service.icon == 'layers' %}
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                    <polyline points="2 17 12 22 22 17"/>
+                    <polyline points="2 12 12 17 22 12"/>
+                  </svg>
+                {% elif service.icon == 'code' %}
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"/>
+                    <polyline points="8 6 2 12 8 18"/>
+                  </svg>
+                {% elif service.icon == 'edit' %}
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"/>
+                    <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+                  </svg>
+                {% else %}
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2"/>
+                    <path d="M8 21h8M12 17v4"/>
+                  </svg>
+                {% endif %}
+              </span>
+              <span class="turnaround-pill">{{ service.turnaround }}</span>
+            </div>
+
+            <div>
+              <h3 class="card-title">{{ service.title }}</h3>
+              <p class="card-text">{{ service.description }}</p>
+            </div>
+
+            <a class="card-link" href="{% url 'core:order' %}">
+              Request {{ service.title }}
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </a>
+          </article>
+        {% endfor %}
+      </div>
+
+      <div class="section-footer-action">
+        <a class="btn btn-secondary btn-lg" href="{% url 'core:services' %}">View Full Service Catalog</a>
+        <a class="btn btn-primary btn-lg" href="{% url 'core:order' %}">Upload Assignment Brief</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Benefits -->
+  <section class="section" aria-labelledby="benefits-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow eyebrow-accent">Why Students Choose Us</span>
+        <h2 id="benefits-heading" class="section-title">Designed for reliability, privacy, and academic peace of mind</h2>
+        <p class="section-lead">
+          Every feature in the redesigned platform reduces friction so you spend less
+          time worrying about logistics and more time learning.
+        </p>
+      </div>
+
+      <div class="benefits-grid">
+        {% for benefit in benefits %}
+          <article class="benefit-card">
+            <span class="icon-badge icon-badge-accent" aria-hidden="true">
+              {% if benefit.icon == 'award' %}
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="6"/>
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+                </svg>
+              {% elif benefit.icon == 'shield' %}
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+              {% elif benefit.icon == 'clock' %}
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 7v5l3 2"/>
+                </svg>
+              {% elif benefit.icon == 'tag' %}
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                  <circle cx="7" cy="7" r="1.5"/>
+                </svg>
+              {% elif benefit.icon == 'check-circle' %}
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+              {% else %}
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+                  <polyline points="21 3 21 9 15 9"/>
+                </svg>
+              {% endif %}
+            </span>
+            <div>
+              <h3>{{ benefit.title }}</h3>
+              <p>{{ benefit.description }}</p>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Process Explanation -->
+  <section class="section section-tint" aria-labelledby="process-heading">
+    <div class="container">
+      <div class="section-header section-header-center">
+        <span class="eyebrow">How It Works</span>
+        <h2 id="process-heading" class="section-title">Four straightforward steps from brief to delivery</h2>
+        <p class="section-lead">
+          No confusing forms or back-and-forth emails. Submit once, review transparent
+          pricing, and track everything clearly.
+        </p>
+      </div>
+
+      <ol class="process-list">
+        {% for step in process_steps %}
+          <li class="process-step">
+            <span class="process-number" aria-hidden="true">{{ step.number }}</span>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.description }}</p>
+          </li>
+        {% endfor %}
+      </ol>
+
+      <div class="section-footer-action">
+        <a class="btn btn-primary btn-lg" href="{% url 'core:order' %}">Start Your First Request</a>
+        <a class="btn btn-secondary btn-lg" href="{% url 'core:register' %}">Create Student Account</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Pricing Call-to-Action -->
+  <section class="pricing-cta-band" aria-labelledby="pricing-heading">
+    <div class="container">
+      <div class="section-header section-header-center">
+        <span class="eyebrow eyebrow-light">Transparent Pricing</span>
+        <h2 id="pricing-heading" class="section-title">Fair, student-friendly rates with zero hidden fees</h2>
+        <p class="section-lead">
+          Estimate your cost by academic level and deadline before you submit an order.
+          Every quote covers formatting, references, and revision support.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        {% for tier in pricing_tiers %}
+          <article class="price-card{% if tier.featured %} price-card-featured{% endif %}">
+            {% if tier.featured %}
+              <span class="price-badge">Most Popular</span>
+            {% endif %}
+            <h3 class="price-level">{{ tier.level }}</h3>
+            <p class="price-tag">{{ tier.price }} <span>{{ tier.unit }}</span></p>
+            <p class="price-note">{{ tier.note }}</p>
+          </article>
+        {% endfor %}
+      </div>
+
+      <div class="pricing-cta-actions">
+        <a class="btn btn-light btn-lg" href="{% url 'core:pricing' %}">Compare Full Pricing</a>
+        <a class="btn btn-outline-light btn-lg" href="{% url 'core:order' %}">Get an Exact Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FAQs Preview -->
+  <section class="section section-surface" aria-labelledby="faq-heading">
+    <div class="container faq-layout">
+      <div>
+        <span class="eyebrow">FAQs Preview</span>
+        <h2 id="faq-heading" class="section-title">Quick answers to common questions</h2>
+        <p class="section-lead">
+          Want more details on deadlines, file uploads, pricing factors, or customer
+          accounts? Browse the quick preview here or explore our full FAQ guide.
+        </p>
+        <div class="intro-actions">
+          <a class="btn btn-secondary" href="{% url 'core:faqs' %}">Read All FAQs</a>
+          <a class="btn btn-primary" href="{% url 'core:register' %}">Register Free</a>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        {% for faq in faqs %}
+          <details class="faq-item"{% if forloop.first %} open{% endif %}>
+            <summary class="faq-summary">{{ faq.question }}</summary>
+            <div class="faq-answer">
+              <p>{{ faq.answer }}</p>
+            </div>
+          </details>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Contact Call-to-Action -->
+  <section class="section" aria-labelledby="contact-cta-heading">
+    <div class="container">
+      <div class="contact-cta-card">
+        <div>
+          <span class="eyebrow eyebrow-accent">Need Help Choosing?</span>
+          <h2 id="contact-cta-heading" class="section-title">Talk to our student support team anytime</h2>
+          <p class="section-lead">
+            Have a question about an upcoming deadline, rubric format, or account setup?
+            Reach out directly and we will guide you to the right service and timeline.
+          </p>
+          <div class="contact-cta-actions">
+            <a class="btn btn-primary btn-lg" href="{% url 'core:contact' %}">Contact Support</a>
+            <a class="btn btn-secondary btn-lg" href="{% url 'core:login' %}">Student Login</a>
+          </div>
+        </div>
+
+        <address class="contact-cta-meta">
+          <div class="contact-cta-row">
+            <span class="contact-cta-label">Email</span>
+            <a class="contact-cta-value" href="mailto:{{ site_contact.email }}">{{ site_contact.email }}</a>
+          </div>
+          <div class="contact-cta-row">
+            <span class="contact-cta-label">Phone</span>
+            <a class="contact-cta-value" href="tel:{{ site_contact.phone|cut:' '|cut:'('|cut:')'|cut:'-' }}">{{ site_contact.phone }}</a>
+          </div>
+          <div class="contact-cta-row">
+            <span class="contact-cta-label">Support Hours</span>
+            <span class="contact-cta-value">{{ site_contact.hours }}</span>
+          </div>
+        </address>
+      </div>
+    </div>
+  </section>
+{% endblock %}

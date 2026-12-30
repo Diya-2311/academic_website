@@ -1,0 +1,11 @@
+{% load static %}
+<header class="site-header" id="site-header">
+  <div class="header-inner container">
+    <a class="site-logo" href="{% url 'core:home' %}" aria-label="{{ site_name }} home">
+      <img class="site-logo-mark" src="{% static 'images/logo-mark.svg' %}" alt="" width="36" height="36">
+      <span class="site-logo-text">{{ site_name }}</span>
+    </a>
+
+    {% include 'includes/navbar.html' %}
+  </div>
+</header>
