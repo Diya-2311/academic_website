@@ -14,9 +14,9 @@ def site_info(request):
         ),
         'site_contact': {
             'email': 'support@classassignmenthelp.com',
-            'phone': '+1 (555) 234-5678',
+            'phone': '+91 9234-55678',
             'hours': 'Mon–Sun · 24/7 Student Support',
-            'address': '120 University Ave, Suite 400, Boston, MA 02115',
+            'address': ' Charusat University, Petlad, Changa, Gujarat 388420',
         },
         'nav_links': [
             {'label': 'Home', 'url_name': 'home'},

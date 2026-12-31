@@ -1,34 +1,176 @@
 {% extends 'base.html' %}
 
 {% block title %}Create Account | {{ site_name }}{% endblock %}
+{% block meta_description %}Register a free Class Assignment Help student account to submit coursework briefs, check quotes, and track orders.{% endblock %}
 
 {% block content %}
-  <section class="page-hero">
-    <div class="container">
-      <ol class="breadcrumb" aria-label="Breadcrumb">
-        <li><a href="{% url 'core:home' %}">Home</a></li>
-        <li aria-hidden="true">/</li>
-        <li aria-current="page">Register</li>
-      </ol>
-      <h1 class="page-hero-title">Create a Student Account</h1>
-      <p class="section-lead">Register once to submit assignment briefs, check quotes, and track order progress.</p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="placeholder-panel placeholder-panel-center">
-        <span class="status-chip">Account Placeholder</span>
-        <h2>Registration Coming in Next Milestone</h2>
-        <p>
-          This page confirms the Register navigation link and home page call-to-action
-          buttons resolve without broken URLs. Full customer registration and profile
-          management will be implemented in an upcoming phase.
+  <section class="auth-section" aria-labelledby="register-heading">
+    <div class="container auth-grid">
+      <div class="auth-aside">
+        <span class="eyebrow eyebrow-accent">Free Student Account</span>
+        <h1 id="register-heading" class="auth-title">Create your account</h1>
+        <p class="auth-lead">
+          Set up your account in under a minute so you are ready to submit assignment
+          requirements, review transparent quotes, and track progress in one place.
         </p>
-        <div class="placeholder-actions">
-          <a class="btn btn-primary" href="{% url 'core:login' %}">Go to Student Login</a>
-          <a class="btn btn-secondary" href="{% url 'core:home' %}">Back to Home</a>
+
+        <ul class="auth-benefits">
+          <li>
+            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span>No separate username needed — sign in with your email</span>
+          </li>
+          <li>
+            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span>Password hashed safely with Django authentication</span>
+          </li>
+          <li>
+            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <span>Instant access to your personalized student dashboard</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <h2>Sign up as a student</h2>
+          <p>Use your email address and choose a strong password.</p>
         </div>
+
+        {% if form.non_field_errors %}
+          <div class="form-alert" role="alert">
+            <span class="error-badge" role="img" aria-label="Error">!</span>
+            <div>
+              {% for error in form.non_field_errors %}
+                <p>{{ error }}</p>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'core:register' %}" class="auth-form" data-validate-form>
+          {% csrf_token %}
+          {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+          {% endif %}
+
+          <div class="form-field">
+            <label for="id_full_name" class="form-label">Full name</label>
+            <input
+              type="text"
+              id="id_full_name"
+              name="full_name"
+              value="{{ form.full_name.value|default:'' }}"
+              class="form-input{% if form.full_name.errors %} is-server-invalid{% endif %}"
+              autocomplete="name"
+              enterkeyhint="next"
+              minlength="2"
+              placeholder="e.g., Diya Patel"
+              required
+              {% if form.full_name.errors %}aria-describedby="full-name-server-error" aria-invalid="true"{% endif %}
+              data-error="full-name-error"
+            >
+            <div id="full-name-error" class="error-msg">
+              <span class="error-badge" role="img" aria-label="Error">!</span>
+              <span>Please enter your full name (at least 2 characters).</span>
+            </div>
+            {% if form.full_name.errors %}
+              <div id="full-name-server-error" class="error-msg error-msg-server">
+                <span class="error-badge" role="img" aria-label="Error">!</span>
+                <span>{{ form.full_name.errors|join:' ' }}</span>
+              </div>
+            {% endif %}
+          </div>
+
+          <div class="form-field">
+            <label for="id_email" class="form-label">Email address</label>
+            <span id="register-email-hint" class="field-hint">Format: you@university.edu</span>
+            <input
+              type="email"
+              id="id_email"
+              name="email"
+              value="{{ form.email.value|default:'' }}"
+              class="form-input{% if form.email.errors %} is-server-invalid{% endif %}"
+              autocomplete="username"
+              spellcheck="false"
+              enterkeyhint="next"
+              placeholder="you@university.edu"
+              required
+              aria-describedby="register-email-hint{% if form.email.errors %} register-email-server-error{% endif %}"
+              data-error="register-email-error"
+              {% if form.email.errors %}aria-invalid="true"{% endif %}
+            >
+            <div id="register-email-error" class="error-msg">
+              <span class="error-badge" role="img" aria-label="Error">!</span>
+              <span>Enter an email address in the format you@example.com.</span>
+            </div>
+            {% if form.email.errors %}
+              <div id="register-email-server-error" class="error-msg error-msg-server">
+                <span class="error-badge" role="img" aria-label="Error">!</span>
+                <span>{{ form.email.errors|join:' ' }}</span>
+              </div>
+            {% endif %}
+          </div>
+
+          <div class="form-field">
+            <label for="id_password" class="form-label">Password</label>
+            <ul id="password-rules" class="rules-list">
+              <li>At least 8 characters long</li>
+              <li>Not too common or entirely numeric</li>
+              <li>Different from your name or email address</li>
+            </ul>
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="id_password"
+                name="password"
+                class="form-input form-input-password{% if form.password.errors %} is-server-invalid{% endif %}"
+                autocomplete="new-password"
+                minlength="8"
+                enterkeyhint="done"
+                required
+                aria-describedby="password-rules{% if form.password.errors %} register-password-server-error{% endif %}"
+                data-error="register-password-error"
+                {% if form.password.errors %}aria-invalid="true"{% endif %}
+              >
+              <button
+                type="button"
+                class="password-toggle"
+                data-password-toggle="id_password"
+                aria-controls="id_password"
+                aria-pressed="false"
+                aria-label="Show password"
+              >
+                Show
+              </button>
+            </div>
+            <div id="register-password-error" class="error-msg">
+              <span class="error-badge" role="img" aria-label="Error">!</span>
+              <span>Password must be at least 8 characters long.</span>
+            </div>
+            {% if form.password.errors %}
+              <div id="register-password-server-error" class="error-msg error-msg-server">
+                <span class="error-badge" role="img" aria-label="Error">!</span>
+                <span>{{ form.password.errors|join:' ' }}</span>
+              </div>
+            {% endif %}
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg auth-submit">Create account</button>
+        </form>
+
+        <p class="auth-switch">
+          Already have an account?
+          <a href="{% url 'core:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Sign in</a>
+        </p>
       </div>
     </div>
   </section>

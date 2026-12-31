@@ -34,12 +34,26 @@
 
     <li class="nav-divider" aria-hidden="true"></li>
 
-    <li class="nav-item nav-item-auth">
-      <a class="btn btn-nav-login" href="{% url 'core:login' %}"{% if current_url == 'login' %} aria-current="page"{% endif %}>Login</a>
-    </li>
-    <li class="nav-item nav-item-auth">
-      <a class="btn btn-primary btn-nav-register" href="{% url 'core:register' %}"{% if current_url == 'register' %} aria-current="page"{% endif %}>Register</a>
-    </li>
+    {% if user.is_authenticated %}
+      <li class="nav-item nav-item-auth">
+        <a class="btn btn-nav-login" href="{% url 'core:dashboard' %}"{% if current_url == 'dashboard' %} aria-current="page"{% endif %}>
+          Dashboard
+        </a>
+      </li>
+      <li class="nav-item nav-item-auth">
+        <form method="post" action="{% url 'core:logout' %}" class="nav-logout-form">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-primary btn-nav-register">Logout</button>
+        </form>
+      </li>
+    {% else %}
+      <li class="nav-item nav-item-auth">
+        <a class="btn btn-nav-login" href="{% url 'core:login' %}"{% if current_url == 'login' %} aria-current="page"{% endif %}>Login</a>
+      </li>
+      <li class="nav-item nav-item-auth">
+        <a class="btn btn-primary btn-nav-register" href="{% url 'core:register' %}"{% if current_url == 'register' %} aria-current="page"{% endif %}>Register</a>
+      </li>
+    {% endif %}
   </ul>
 </nav>
 {% endwith %}

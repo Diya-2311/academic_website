@@ -37,8 +37,12 @@
     <div class="footer-col">
       <h2 class="footer-heading">Student Account</h2>
       <ul class="footer-links footer-links-compact">
-        <li><a href="{% url 'core:login' %}">Student Login</a></li>
-        <li><a href="{% url 'core:register' %}">Create Account</a></li>
+        {% if user.is_authenticated %}
+          <li><a href="{% url 'core:dashboard' %}">Student Dashboard</a></li>
+        {% else %}
+          <li><a href="{% url 'core:login' %}">Student Login</a></li>
+          <li><a href="{% url 'core:register' %}">Create Account</a></li>
+        {% endif %}
         <li><a href="{% url 'core:contact' %}">Contact Support</a></li>
       </ul>
 

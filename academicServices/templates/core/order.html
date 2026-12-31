@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 
 {% block title %}Submit Order | {{ site_name }}{% endblock %}
+{% block meta_description %}Submit your assignment request, upload optional reference files, preview estimated pricing, and view your submitted orders.{% endblock %}
 
 {% block content %}
   <section class="page-hero">
@@ -8,29 +9,380 @@
       <ol class="breadcrumb" aria-label="Breadcrumb">
         <li><a href="{% url 'core:home' %}">Home</a></li>
         <li aria-hidden="true">/</li>
+        <li><a href="{% url 'core:services' %}">Services</a></li>
+        <li aria-hidden="true">/</li>
         <li aria-current="page">Submit Order</li>
       </ol>
-      <h1 class="page-hero-title">Submit an Assignment Order</h1>
-      <p class="section-lead">Upload instructions, select your deadline, and track your request seamlessly.</p>
+      <h1 class="page-hero-title">Submit an Assignment Request</h1>
+      <p class="section-lead">Share your requirements, select a deadline, and review your submitted requests directly below.</p>
     </div>
   </section>
 
   <section class="section">
-    <div class="container">
-      <div class="placeholder-panel placeholder-panel-center">
-        <span class="status-chip">Placeholder Page</span>
-        <h2>Order Submission Form Coming Soon</h2>
-        <p>
-          The full assignment upload form, live cost estimate, and online payment
-          checkout will be added in an upcoming development milestone. In the meantime,
-          you can preview our pricing tiers or reach out to support directly.
-        </p>
-        <div class="placeholder-actions">
-          <a class="btn btn-primary" href="{% url 'core:register' %}">Create Free Account</a>
-          <a class="btn btn-secondary" href="{% url 'core:pricing' %}">View Pricing</a>
-          <a class="btn btn-secondary" href="{% url 'core:contact' %}">Contact Support</a>
+    <div class="container order-layout">
+      {% if latest_order %}
+        <div class="order-confirmation" role="status">
+          <div class="order-confirmation-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="order-confirmation-title">Request Submitted — {{ latest_order.reference_code }}</h2>
+            <p>
+              Your <strong>{{ latest_order.service_type }}</strong> request
+              (&ldquo;{{ latest_order.title }}&rdquo;) has been saved with an estimated total of
+              <strong>${{ latest_order.estimated_price }}</strong>. You can review it in the
+              <a href="#submitted-requests">Submitted Requests</a> section below.
+            </p>
+          </div>
         </div>
+      {% endif %}
+
+      <div class="order-grid">
+        <div class="order-card">
+          <div class="auth-card-header">
+            <h2>Assignment Details</h2>
+            <p>Fill out the form below to submit your request for review.</p>
+          </div>
+
+          {% if form.non_field_errors %}
+            <div class="form-alert" role="alert">
+              <span class="error-badge" role="img" aria-label="Error">!</span>
+              <div>
+                {% for error in form.non_field_errors %}
+                  <p>{{ error }}</p>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+
+          <form
+            method="post"
+            action="{% url 'core:order' %}"
+            enctype="multipart/form-data"
+            class="auth-form"
+            id="order-form"
+            data-validate-form
+          >
+            {% csrf_token %}
+
+            <div class="form-row-two">
+              <div class="form-field">
+                <label for="id_service_type" class="form-label">Service type</label>
+                <select
+                  id="id_service_type"
+                  name="service_type"
+                  class="form-input form-select{% if form.service_type.errors %} is-server-invalid{% endif %}"
+                  required
+                >
+                  {% for value, label in form.fields.service_type.choices %}
+                    <option value="{{ value }}"{% if form.service_type.value == value %} selected{% endif %}>{{ label }}</option>
+                  {% endfor %}
+                </select>
+                {% if form.service_type.errors %}
+                  <div class="error-msg error-msg-server">
+                    <span class="error-badge" role="img" aria-label="Error">!</span>
+                    <span>{{ form.service_type.errors|join:' ' }}</span>
+                  </div>
+                {% endif %}
+              </div>
+
+              <div class="form-field">
+                <label for="id_academic_level" class="form-label">Academic level</label>
+                <select
+                  id="id_academic_level"
+                  name="academic_level"
+                  class="form-input form-select{% if form.academic_level.errors %} is-server-invalid{% endif %}"
+                  required
+                >
+                  {% for value, label in form.fields.academic_level.choices %}
+                    <option value="{{ value }}"{% if form.academic_level.value == value %} selected{% endif %}>{{ label }}</option>
+                  {% endfor %}
+                </select>
+                {% if form.academic_level.errors %}
+                  <div class="error-msg error-msg-server">
+                    <span class="error-badge" role="img" aria-label="Error">!</span>
+                    <span>{{ form.academic_level.errors|join:' ' }}</span>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="id_title" class="form-label">Assignment title / topic</label>
+              <input
+                type="text"
+                id="id_title"
+                name="title"
+                value="{{ form.title.value|default:'' }}"
+                class="form-input{% if form.title.errors %} is-server-invalid{% endif %}"
+                minlength="4"
+                maxlength="200"
+                placeholder="e.g., Literature Review on Renewable Energy Policy"
+                required
+                {% if form.title.errors %}aria-invalid="true" aria-describedby="title-server-error"{% endif %}
+                data-error="title-error"
+              >
+              <div id="title-error" class="error-msg">
+                <span class="error-badge" role="img" aria-label="Error">!</span>
+                <span>Enter an assignment title (at least 4 characters).</span>
+              </div>
+              {% if form.title.errors %}
+                <div id="title-server-error" class="error-msg error-msg-server">
+                  <span class="error-badge" role="img" aria-label="Error">!</span>
+                  <span>{{ form.title.errors|join:' ' }}</span>
+                </div>
+              {% endif %}
+            </div>
+
+            <div class="form-row-two">
+              <div class="form-field">
+                <label for="id_pages" class="form-label">Estimated pages</label>
+                <span id="pages-hint" class="field-hint">Approx. 275 words per page (1–200)</span>
+                <input
+                  type="number"
+                  id="id_pages"
+                  name="pages"
+                  value="{{ form.pages.value|default:'1' }}"
+                  min="1"
+                  max="200"
+                  step="1"
+                  inputmode="numeric"
+                  class="form-input{% if form.pages.errors %} is-server-invalid{% endif %}"
+                  required
+                  aria-describedby="pages-hint{% if form.pages.errors %} pages-server-error{% endif %}"
+                  data-error="pages-error"
+                  {% if form.pages.errors %}aria-invalid="true"{% endif %}
+                >
+                <div id="pages-error" class="error-msg">
+                  <span class="error-badge" role="img" aria-label="Error">!</span>
+                  <span>Enter a page count between 1 and 200.</span>
+                </div>
+                {% if form.pages.errors %}
+                  <div id="pages-server-error" class="error-msg error-msg-server">
+                    <span class="error-badge" role="img" aria-label="Error">!</span>
+                    <span>{{ form.pages.errors|join:' ' }}</span>
+                  </div>
+                {% endif %}
+              </div>
+
+              <div class="form-field">
+                <label for="id_deadline" class="form-label">Target deadline</label>
+                <span id="deadline-hint" class="field-hint">Choose today or a future date</span>
+                <input
+                  type="date"
+                  id="id_deadline"
+                  name="deadline"
+                  value="{{ form.deadline.value|default:'' }}"
+                  min="{{ today_iso }}"
+                  class="form-input{% if form.deadline.errors %} is-server-invalid{% endif %}"
+                  required
+                  aria-describedby="deadline-hint{% if form.deadline.errors %} deadline-server-error{% endif %}"
+                  data-error="deadline-error"
+                  {% if form.deadline.errors %}aria-invalid="true"{% endif %}
+                >
+                <div id="deadline-error" class="error-msg">
+                  <span class="error-badge" role="img" aria-label="Error">!</span>
+                  <span>Choose today or a future deadline date.</span>
+                </div>
+                {% if form.deadline.errors %}
+                  <div id="deadline-server-error" class="error-msg error-msg-server">
+                    <span class="error-badge" role="img" aria-label="Error">!</span>
+                    <span>{{ form.deadline.errors|join:' ' }}</span>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="id_contact_email" class="form-label">Contact email</label>
+              <span id="order-email-hint" class="field-hint">We will send status updates to this address</span>
+              <input
+                type="email"
+                id="id_contact_email"
+                name="contact_email"
+                value="{{ form.contact_email.value|default:'' }}"
+                autocomplete="email"
+                spellcheck="false"
+                placeholder="you@university.edu"
+                class="form-input{% if form.contact_email.errors %} is-server-invalid{% endif %}"
+                required
+                aria-describedby="order-email-hint{% if form.contact_email.errors %} order-email-server-error{% endif %}"
+                data-error="order-email-error"
+                {% if form.contact_email.errors %}aria-invalid="true"{% endif %}
+              >
+              <div id="order-email-error" class="error-msg">
+                <span class="error-badge" role="img" aria-label="Error">!</span>
+                <span>Enter a valid email address in the format you@example.com.</span>
+              </div>
+              {% if form.contact_email.errors %}
+                <div id="order-email-server-error" class="error-msg error-msg-server">
+                  <span class="error-badge" role="img" aria-label="Error">!</span>
+                  <span>{{ form.contact_email.errors|join:' ' }}</span>
+                </div>
+              {% endif %}
+            </div>
+
+            <div class="form-field">
+              <label for="id_instructions" class="form-label">Assignment instructions &amp; rubric details</label>
+              <span id="instructions-hint" class="field-hint">Include citation style (APA/MLA/Harvard), key prompt points, or special notes</span>
+              <textarea
+                id="id_instructions"
+                name="instructions"
+                rows="5"
+                minlength="10"
+                class="form-input form-textarea{% if form.instructions.errors %} is-server-invalid{% endif %}"
+                placeholder="Describe your assignment prompt, required sources, formatting expectations, and grading rubric..."
+                required
+                aria-describedby="instructions-hint{% if form.instructions.errors %} instructions-server-error{% endif %}"
+                data-error="instructions-error"
+                {% if form.instructions.errors %}aria-invalid="true"{% endif %}
+              >{{ form.instructions.value|default:'' }}</textarea>
+              <div id="instructions-error" class="error-msg">
+                <span class="error-badge" role="img" aria-label="Error">!</span>
+                <span>Provide at least 10 characters describing your assignment requirements.</span>
+              </div>
+              {% if form.instructions.errors %}
+                <div id="instructions-server-error" class="error-msg error-msg-server">
+                  <span class="error-badge" role="img" aria-label="Error">!</span>
+                  <span>{{ form.instructions.errors|join:' ' }}</span>
+                </div>
+              {% endif %}
+            </div>
+
+            <div class="form-field">
+              <label for="id_attachment" class="form-label">Reference file or prompt (optional)</label>
+              <span id="attachment-hint" class="field-hint">PDF, Word, Text, PowerPoint, Excel, CSV, ZIP, Python, JPG, or PNG (max 10 MB)</span>
+              <input
+                type="file"
+                id="id_attachment"
+                name="attachment"
+                class="form-input form-file{% if form.attachment.errors %} is-server-invalid{% endif %}"
+                aria-describedby="attachment-hint{% if form.attachment.errors %} attachment-server-error{% endif %}"
+                accept=".pdf,.doc,.docx,.txt,.rtf,.odt,.ppt,.pptx,.xls,.xlsx,.csv,.zip,.py,.jpg,.jpeg,.png"
+              >
+              {% if form.attachment.errors %}
+                <div id="attachment-server-error" class="error-msg error-msg-server">
+                  <span class="error-badge" role="img" aria-label="Error">!</span>
+                  <span>{{ form.attachment.errors|join:' ' }}</span>
+                </div>
+              {% endif %}
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg auth-submit">Submit Request</button>
+          </form>
+        </div>
+
+        <aside class="order-summary-card" aria-label="Order estimate summary">
+          <h2 class="order-summary-title">Estimate Summary</h2>
+          <p class="card-text">Updated automatically as you adjust academic level or page count.</p>
+
+          <dl class="estimate-list">
+            <div>
+              <dt>Service</dt>
+              <dd id="estimate-service">{{ form.service_type.value|default:'Essay Writing' }}</dd>
+            </div>
+            <div>
+              <dt>Academic level</dt>
+              <dd id="estimate-level">{{ form.academic_level.value|default:'Undergraduate' }}</dd>
+            </div>
+            <div>
+              <dt>Rate per page</dt>
+              <dd id="estimate-rate">$16.00</dd>
+            </div>
+            <div>
+              <dt>Pages</dt>
+              <dd id="estimate-pages">{{ form.pages.value|default:'1' }}</dd>
+            </div>
+          </dl>
+
+          <div class="estimate-total">
+            <span>Estimated Total</span>
+            <strong id="estimate-total-value">$16.00</strong>
+          </div>
+
+          <p class="estimate-note">
+            No upfront card payment is required here. Final payment checkout will be linked once your request is reviewed.
+          </p>
+        </aside>
       </div>
+
+      <section id="submitted-requests" class="submitted-orders-section" aria-labelledby="submitted-heading">
+        <div class="submitted-orders-header">
+          <div>
+            <h2 id="submitted-heading" class="section-title submitted-orders-title">Submitted Requests</h2>
+            <p class="card-text">
+              {% if user.is_authenticated %}
+                Orders linked to your student account ({{ user.email|default:user.username }}).
+              {% else %}
+                Requests you have submitted during this browser session.
+              {% endif %}
+            </p>
+          </div>
+          {% if user.is_authenticated %}
+            <a class="btn btn-secondary" href="{% url 'core:dashboard' %}">Open Dashboard</a>
+          {% endif %}
+        </div>
+
+        {% if submitted_orders %}
+          <div class="orders-table-wrap">
+            <table class="orders-table">
+              <caption class="visually-hidden">Your submitted assignment requests</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Reference</th>
+                  <th scope="col">Service</th>
+                  <th scope="col">Title</th>
+                  <th scope="col">Pages</th>
+                  <th scope="col">Deadline</th>
+                  <th scope="col">Estimate</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">File</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in submitted_orders %}
+                  <tr>
+                    <td><strong>{{ item.reference_code }}</strong></td>
+                    <td>{{ item.service_type }}</td>
+                    <td>{{ item.title }}</td>
+                    <td>{{ item.pages }}</td>
+                    <td>{{ item.deadline|date:'M j, Y' }}</td>
+                    <td>${{ item.estimated_price }}</td>
+                    <td>
+                      <span class="order-status-pill order-status-{{ item.status }}">
+                        {{ item.get_status_display }}
+                      </span>
+                    </td>
+                    <td>
+                      {% if item.attachment %}
+                        <a href="{{ item.attachment.url }}" target="_blank" rel="noopener">View</a>
+                      {% else %}
+                        <span class="text-muted-inline">—</span>
+                      {% endif %}
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="orders-empty">
+            <p>You have not submitted any requests yet. Use the form above to submit your first assignment request.</p>
+          </div>
+        {% endif %}
+
+        {% if not user.is_authenticated %}
+          <p class="orders-guest-note">
+            Want your submitted requests saved across devices?
+            <a href="{% url 'core:login' %}?next={% url 'core:order' %}">Sign in</a>
+            or
+            <a href="{% url 'core:register' %}?next={% url 'core:order' %}">create an account</a> anytime.
+          </p>
+        {% endif %}
+      </section>
     </div>
   </section>
 {% endblock %}

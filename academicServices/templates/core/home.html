@@ -25,11 +25,17 @@
         </div>
 
         <p class="hero-account-cta">
-          <span>New here?</span>
-          <a href="{% url 'core:register' %}">Create Free Account</a>
-          <span aria-hidden="true">·</span>
-          <span>Already registered?</span>
-          <a href="{% url 'core:login' %}">Student Login</a>
+          {% if user.is_authenticated %}
+            <span>Signed in as <strong>{{ user.first_name|default:user.email }}</strong></span>
+            <span aria-hidden="true">·</span>
+            <a href="{% url 'core:dashboard' %}">Open Student Dashboard</a>
+          {% else %}
+            <span>New here?</span>
+            <a href="{% url 'core:register' %}">Create Free Account</a>
+            <span aria-hidden="true">·</span>
+            <span>Already registered?</span>
+            <a href="{% url 'core:login' %}">Student Login</a>
+          {% endif %}
         </p>
 
         <ul class="hero-stats" aria-label="Platform highlights">
@@ -196,7 +202,7 @@
               <p class="card-text">{{ service.description }}</p>
             </div>
 
-            <a class="card-link" href="{% url 'core:order' %}">
+            <a class="card-link" href="{% url 'core:order' %}?service={{ service.title|urlencode }}">
               Request {{ service.title }}
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6"/>

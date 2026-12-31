@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Dashboard | {{ site_name }}{% endblock %}
+
+{% block content %}
+  <section class="page-hero">
+    <div class="container dashboard-hero-row">
+      <div>
+        <ol class="breadcrumb" aria-label="Breadcrumb">
+          <li><a href="{% url 'core:home' %}">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">Student Dashboard</li>
+        </ol>
+        <h1 class="page-hero-title">
+          Welcome, {{ user.get_full_name|default:user.email }}
+        </h1>
+        <p class="section-lead">
+          Your student account is active. Manage assignment requests and explore platform services below.
+        </p>
+      </div>
+
+      <form method="post" action="{% url 'core:logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-secondary">Sign out</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container dashboard-grid">
+      <article class="dashboard-card">
+        <h2 class="dashboard-card-title">Account Summary</h2>
+        <dl class="account-meta-list">
+          <div>
+            <dt>Name</dt>
+            <dd>{{ user.get_full_name|default:'Not provided' }}</dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd>{{ user.email|default:user.username }}</dd>
+          </div>
+          <div>
+            <dt>Member since</dt>
+            <dd>{{ user.date_joined|date:'F j, Y' }}</dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="dashboard-card">
+        <h2 class="dashboard-card-title">Quick Actions</h2>
+        <p class="card-text">Jump directly into key areas of {{ site_name }}.</p>
+        <div class="dashboard-actions">
+          <a class="btn btn-primary" href="{% url 'core:order' %}">Submit an Order</a>
+          <a class="btn btn-secondary" href="{% url 'core:pricing' %}">Check Pricing</a>
+          <a class="btn btn-secondary" href="{% url 'core:services' %}">Browse Services</a>
+          <a class="btn btn-secondary" href="{% url 'core:contact' %}">Contact Support</a>
+        </div>
+      </article>
+
+      <article class="dashboard-card dashboard-card-wide">
+        <div class="submitted-orders-header">
+          <h2 class="dashboard-card-title">My Assignment Orders</h2>
+          <a class="btn btn-primary" href="{% url 'core:order' %}">New Request</a>
+        </div>
+
+        {% if orders %}
+          <div class="orders-table-wrap orders-table-spaced">
+            <table class="orders-table">
+              <caption class="visually-hidden">Submitted assignment orders for your account</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Reference</th>
+                  <th scope="col">Service</th>
+                  <th scope="col">Title</th>
+                  <th scope="col">Deadline</th>
+                  <th scope="col">Estimate</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in orders %}
+                  <tr>
+                    <td><strong>{{ item.reference_code }}</strong></td>
+                    <td>{{ item.service_type }}</td>
+                    <td>{{ item.title }}</td>
+                    <td>{{ item.deadline|date:'M j, Y' }}</td>
+                    <td>${{ item.estimated_price }}</td>
+                    <td>
+                      <span class="order-status-pill order-status-{{ item.status }}">
+                        {{ item.get_status_display }}
+                      </span>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="card-text">
+            You have no submitted orders yet. Click <strong>New Request</strong> to submit your first assignment brief.
+          </p>
+        {% endif %}
+      </article>
+    </div>
+  </section>
+{% endblock %}
